@@ -1,0 +1,12 @@
+{% extends 'student/base.html' %}
+
+    {% block content %}
+        <form action="" method="POST" class="space-y-4">
+            {% csrf_token %}
+            {{form.nom}}
+            {{form.email}}
+            {{form.filiere}}
+            {{form.scolarite}}
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </form>
+    {% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'student/base.html' %}
+
+
+    {% block content %}
+
+    <div class="h-screen flex flex-col items-center justify-center text-center space-y-6">
+
+    
+    <h1 class="text-3xl font-bold animate-pulse">
+        Bienvenue sur votre app de Gestion 
+        <span class="underline">D'étudiants</span>
+    </h1>
+
+    
+    <a href="{% url 'liste_students' %}" 
+       class="px-6 py-3  text-white rounded-lg font-semibold
+              shadow-lg hover:scale-105  transition-all duration-300 btn btn-primary">
+        Commencez
+    </a>
+</div>
+
+    {% endblock %}

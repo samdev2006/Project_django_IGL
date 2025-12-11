@@ -1,0 +1,12 @@
+{% extends 'student/base.html' %}
+
+    {% block content %}
+        <form action="" method="POST" class="space-y-4 flex flex-col">
+            <span class="text-center">
+                Êtes-vous sûr de vouloir supprimer  <strong> <span class="text-red-900">définitivement</span> {{student.nom}} ?</strong>
+            </span>
+            {% csrf_token %}
+            <button type="submit" class="btn btn-error">Supprimer définitivement {{student.nom}} </button>
+            <a href="{% url 'liste_students' %}" class="btn btn-primary w-full">Annuler</a>
+        </form>
+    {% endblock %}

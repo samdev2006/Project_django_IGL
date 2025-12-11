@@ -1,0 +1,27 @@
+{% extends 'student/base.html' %}
+
+    {% block content %}
+        <div class="w-full bg-base-200">
+            <div class="mb-4">
+                <a href="{% url 'ajouter_student' %}" class="btn btn-primary w-full">Ajouter un Etudiant</a>
+            </div>
+            <div class="space-y-4 w-full">
+                {% for stud in students %}
+                    <div class="p-4 bg-base-100 rounded-lg flex justify-between items-center">
+                        <div class="space-y-2">
+                            <p class="font-bold text-lg"> {{stud.nom}} </p>
+                            <p class="badge badge-soft badge-accent"> {{stud.email}} </p>
+                            <div class="flex gap-2">
+                                <p class="badge badge-soft badge-accent"> {{stud.filiere}} </p>
+                                <p class="badge badge-dash badge-accent"> {{stud.scolarite}} F CFA </p>
+                            </div>
+                        </div>
+                        <div class="space-x-2">
+                            <a href="{% url 'modifier_student' stud.id %}" class="btn btn-primary btn-sm">Modifier</a>
+                            <a href="{% url 'supprimer_student' stud.id %}" class="btn btn-primary btn-soft btn-sm">Supprimer</a>
+                        </div>
+                    </div>
+                {% endfor  %}
+            </div>
+        </div>
+    {% endblock %}
